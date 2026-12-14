@@ -1,0 +1,2135 @@
+{
+ "assumptions": {
+  "lines": {
+   "L1": {
+    "name": "Small-die line",
+    "rate_t_per_h": 6.0,
+    "max_batch_t": 30.0,
+    "eligible": "crumbles and pellets up to 4.5 mm"
+   },
+   "L2": {
+    "name": "Large-die line",
+    "rate_t_per_h": 10.0,
+    "max_batch_t": 60.0,
+    "eligible": "pellets from 2.0 mm (no crumbles)"
+   }
+  },
+  "changeover_h": {
+   "same product": 0.0,
+   "same pellet size and type": 0.5,
+   "different pellet size (die change)": 1.5,
+   "extra if floating <-> sinking": 0.5,
+   "crumble <-> pellet": 2.0
+  },
+  "changeover_cost_eur_per_h": 300,
+  "lambda_eur_per_h": 50,
+  "release": "start of the day two days before the order's production date (materials available)",
+  "deadline": "end of the day two days after the order's production date (delivery), within the week",
+  "horizon": "one week, Monday 00:00 to Sunday 24:00",
+  "tau": "RunGuard High-tier cutoff (risk score of the 20th percentile on the 2026 back-test)"
+ },
+ "tau": 0.19874270278616246,
+ "worked_example": [
+  {
+   "sequence": "P1, Q, P2",
+   "C_setup": 160,
+   "C_max_h": 6.0,
+   "Phi": 280.0
+  },
+  {
+   "sequence": "P1, P2, Q",
+   "C_setup": 80,
+   "C_max_h": 5.5,
+   "Phi": 190.0
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-02-23",
+   "n_orders": 36,
+   "n_jobs": 37,
+   "tonnes": 963.5,
+   "setup_eur": 8550,
+   "cmax_h": 104.72,
+   "phi_eur": 13785.8,
+   "status": "feasible",
+   "n_flagged": 7,
+   "feasible_adjustment_share": 0.8571428571428571,
+   "by_type": {
+    "Consolidate": 0,
+    "Move to": 4,
+    "Run right after": 6
+   },
+   "consolidation_possible": 0,
+   "flagged": [
+    {
+     "id": "3ZNZE6KW",
+     "item": "E557G3",
+     "tonnes": 14.6,
+     "risk": 0.207,
+     "line": "L1",
+     "start_h": 37.9,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 125.9,
+       "risk_before": 0.207,
+       "risk_after": 0.207
+      },
+      {
+       "type": "Run right after YDTSE2I7 on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 468.4,
+       "risk_before": 0.207,
+       "risk_after": 0.207
+      }
+     ]
+    },
+    {
+     "id": "XG4SZZUP",
+     "item": "2HWXOE",
+     "tonnes": 9.5,
+     "risk": 0.318,
+     "line": "L1",
+     "start_h": 40.8,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 856.7,
+       "risk_before": 0.318,
+       "risk_after": 0.318
+      },
+      {
+       "type": "Run right after FJSTTLJ3 on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 1564.2,
+       "risk_before": 0.318,
+       "risk_after": 0.318
+      }
+     ]
+    },
+    {
+     "id": "FORLAKRO",
+     "item": "EJ4KAO",
+     "tonnes": 10.0,
+     "risk": 0.221,
+     "line": "L1",
+     "start_h": 25.5,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.221,
+       "risk_after": 0.221
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "already runs right after a compatible order",
+       "dphi": null,
+       "risk_before": 0.221,
+       "risk_after": 0.221
+      }
+     ]
+    },
+    {
+     "id": "SA5S5PEO",
+     "item": "FD2FSB",
+     "tonnes": 24.6,
+     "risk": 0.199,
+     "line": "L2",
+     "start_h": 85.3,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.199,
+       "risk_after": 0.199
+      },
+      {
+       "type": "Run right after ZKMWIHPY on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 2000.0,
+       "risk_before": 0.199,
+       "risk_after": 0.199
+      }
+     ]
+    },
+    {
+     "id": "JUYR3ZUI",
+     "item": "CROZKP",
+     "tonnes": 5.9,
+     "risk": 0.468,
+     "line": "L1",
+     "start_h": 24.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.468,
+       "risk_after": 0.468
+      },
+      {
+       "type": "Run right after FORLAKRO on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.468,
+       "risk_after": 0.468
+      }
+     ]
+    },
+    {
+     "id": "44PTG2G6",
+     "item": "O6IED7",
+     "tonnes": 9.7,
+     "risk": 0.203,
+     "line": "L1",
+     "start_h": 57.5,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 1366.7,
+       "risk_before": 0.203,
+       "risk_after": 0.203
+      },
+      {
+       "type": "Run right after L2HXVIOW on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 2546.7,
+       "risk_before": 0.203,
+       "risk_after": 0.203
+      }
+     ]
+    },
+    {
+     "id": "5L66FNHT",
+     "item": "E7RTSE",
+     "tonnes": 9.6,
+     "risk": 0.275,
+     "line": "L2",
+     "start_h": 59.2,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 227.5,
+       "risk_before": 0.275,
+       "risk_after": 0.275
+      },
+      {
+       "type": "Run right after 32XKDATQ on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 2429.2,
+       "risk_before": 0.275,
+       "risk_after": 0.275
+      }
+     ]
+    }
+   ],
+   "secs": 100,
+   "plan": {
+    "FJSTTLJ3": {
+     "line": "L1",
+     "start": 2044,
+     "end": 2243,
+     "item": "ZZBDIG",
+     "q": 19.9,
+     "ph": 0.106
+    },
+    "YDTSE2I7": {
+     "line": "L1",
+     "start": 2574,
+     "end": 2873,
+     "item": "3SJGSR",
+     "q": 29.9,
+     "ph": 0.155
+    },
+    "XA62WKGY": {
+     "line": "L2",
+     "start": 5293,
+     "end": 5411,
+     "item": "PC25SI",
+     "q": 19.6,
+     "ph": 0.106
+    },
+    "MH4X3UAP": {
+     "line": "L1",
+     "start": 1749,
+     "end": 2044,
+     "item": "ZZBDIG",
+     "q": 29.5,
+     "ph": 0.098
+    },
+    "3ZNZE6KW": {
+     "line": "L1",
+     "start": 2273,
+     "end": 2419,
+     "item": "E557G3",
+     "q": 14.6,
+     "ph": 0.207
+    },
+    "XG4SZZUP": {
+     "line": "L1",
+     "start": 2449,
+     "end": 2544,
+     "item": "2HWXOE",
+     "q": 9.5,
+     "ph": 0.318
+    },
+    "P5FLR6UQ": {
+     "line": "L2",
+     "start": 3260,
+     "end": 3376,
+     "item": "V5QOXR",
+     "q": 19.3,
+     "ph": 0.14
+    },
+    "JPJM57QA": {
+     "line": "L2",
+     "start": 3640,
+     "end": 3882,
+     "item": "6P3GAU",
+     "q": 40.3,
+     "ph": 0.039
+    },
+    "FU5SP3RA": {
+     "line": "L2",
+     "start": 4967,
+     "end": 5086,
+     "item": "UPAKGF",
+     "q": 19.9,
+     "ph": 0.125
+    },
+    "L34PJ4GL": {
+     "line": "L2",
+     "start": 1816,
+     "end": 2171,
+     "item": "MXDPGK",
+     "q": 59.2,
+     "ph": 0.051
+    },
+    "CMUAOGM2": {
+     "line": "L1",
+     "start": 2963,
+     "end": 3159,
+     "item": "HXI46K",
+     "q": 19.6,
+     "ph": 0.123
+    },
+    "TY3CRKF5": {
+     "line": "L2",
+     "start": 2201,
+     "end": 2407,
+     "item": "X6N65P",
+     "q": 34.3,
+     "ph": 0.049
+    },
+    "FORLAKRO": {
+     "line": "L1",
+     "start": 1529,
+     "end": 1629,
+     "item": "EJ4KAO",
+     "q": 10.0,
+     "ph": 0.221
+    },
+    "5BMNKJ7R": {
+     "line": "L2",
+     "start": 5742,
+     "end": 5833,
+     "item": "AMEPTS",
+     "q": 15.1,
+     "ph": 0.192
+    },
+    "PMJVB6YJ": {
+     "line": "L2",
+     "start": 1262,
+     "end": 1410,
+     "item": "W5EK3B",
+     "q": 24.7,
+     "ph": 0.06
+    },
+    "N6EC645S": {
+     "line": "L2",
+     "start": 0,
+     "end": 89,
+     "item": "IMQUG7",
+     "q": 14.8,
+     "ph": 0.178
+    },
+    "QTGNTGLK": {
+     "line": "L2",
+     "start": 5441,
+     "end": 5503,
+     "item": "GARF7F",
+     "q": 10.4,
+     "ph": 0.188
+    },
+    "NNBVWX2T": {
+     "line": "L2",
+     "start": 179,
+     "end": 430,
+     "item": "ELDXWF",
+     "q": 41.8,
+     "ph": 0.029
+    },
+    "ZKMWIHPY": {
+     "line": "L2",
+     "start": 5533,
+     "end": 5712,
+     "item": "WNGO7G",
+     "q": 29.9,
+     "ph": 0.04
+    },
+    "FC52SNGE": {
+     "line": "L1",
+     "start": 3249,
+     "end": 3362,
+     "item": "5L33MG",
+     "q": 11.3,
+     "ph": 0.103
+    },
+    "SA5S5PEO": {
+     "line": "L2",
+     "start": 5116,
+     "end": 5263,
+     "item": "FD2FSB",
+     "q": 24.6,
+     "ph": 0.199
+    },
+    "UZSEFI24": {
+     "line": "L2",
+     "start": 1440,
+     "end": 1652,
+     "item": "D3RBUO",
+     "q": 35.3,
+     "ph": 0.038
+    },
+    "7YK44FEQ": {
+     "line": "L2",
+     "start": 2497,
+     "end": 2790,
+     "item": "T6BPNL",
+     "q": 48.9,
+     "ph": 0.036
+    },
+    "JUYR3ZUI": {
+     "line": "L1",
+     "start": 1440,
+     "end": 1499,
+     "item": "CROZKP",
+     "q": 5.9,
+     "ph": 0.468
+    },
+    "F5OEYVL3": {
+     "line": "L2",
+     "start": 2880,
+     "end": 3200,
+     "item": "BVLAW6",
+     "q": 53.3,
+     "ph": 0.035
+    },
+    "TSPO3PCX": {
+     "line": "L1",
+     "start": 4092,
+     "end": 4251,
+     "item": "5PMOZ3",
+     "q": 15.9,
+     "ph": 0.129
+    },
+    "32XKDATQ": {
+     "line": "L2",
+     "start": 3882,
+     "end": 4116,
+     "item": "6P3GAU",
+     "q": 39.0,
+     "ph": 0.051
+    },
+    "44PTG2G6": {
+     "line": "L1",
+     "start": 3452,
+     "end": 3549,
+     "item": "O6IED7",
+     "q": 9.7,
+     "ph": 0.203
+    },
+    "L2HXVIOW": {
+     "line": "L1",
+     "start": 3579,
+     "end": 3773,
+     "item": "LVBFLA",
+     "q": 19.4,
+     "ph": 0.064
+    },
+    "5L66FNHT": {
+     "line": "L2",
+     "start": 3553,
+     "end": 3610,
+     "item": "E7RTSE",
+     "q": 9.6,
+     "ph": 0.275
+    },
+    "LRO3TDMM": {
+     "line": "L2",
+     "start": 4206,
+     "end": 4548,
+     "item": "NMCOTV",
+     "q": 57.1,
+     "ph": 0.058
+    },
+    "5NKPCXR3": {
+     "line": "L2",
+     "start": 3406,
+     "end": 3523,
+     "item": "5EZPS2",
+     "q": 19.4,
+     "ph": 0.089
+    },
+    "MKZ6A5HR": {
+     "line": "L1",
+     "start": 4281,
+     "end": 4399,
+     "item": "SRLWJI",
+     "q": 11.8,
+     "ph": 0.146
+    },
+    "GRSLX4D2": {
+     "line": "L2",
+     "start": 4578,
+     "end": 4937,
+     "item": "YX5I72",
+     "q": 59.9,
+     "ph": 0.06
+    },
+    "L6WUABVU-1": {
+     "line": "L2",
+     "start": 5923,
+     "end": 6103,
+     "item": "D4BEGA",
+     "q": 30.0,
+     "ph": 0.078
+    },
+    "L6WUABVU-2": {
+     "line": "L2",
+     "start": 6103,
+     "end": 6283,
+     "item": "D4BEGA",
+     "q": 30.0,
+     "ph": 0.078
+    },
+    "3Y65XS7X": {
+     "line": "L1",
+     "start": 3863,
+     "end": 4062,
+     "item": "CMIBXO",
+     "q": 19.9,
+     "ph": 0.097
+    }
+   },
+   "seq": {
+    "L1": [
+     "JUYR3ZUI",
+     "FORLAKRO",
+     "MH4X3UAP",
+     "FJSTTLJ3",
+     "3ZNZE6KW",
+     "XG4SZZUP",
+     "YDTSE2I7",
+     "CMUAOGM2",
+     "FC52SNGE",
+     "44PTG2G6",
+     "L2HXVIOW",
+     "3Y65XS7X",
+     "TSPO3PCX",
+     "MKZ6A5HR"
+    ],
+    "L2": [
+     "N6EC645S",
+     "NNBVWX2T",
+     "PMJVB6YJ",
+     "UZSEFI24",
+     "L34PJ4GL",
+     "TY3CRKF5",
+     "7YK44FEQ",
+     "F5OEYVL3",
+     "P5FLR6UQ",
+     "5NKPCXR3",
+     "5L66FNHT",
+     "JPJM57QA",
+     "32XKDATQ",
+     "LRO3TDMM",
+     "GRSLX4D2",
+     "FU5SP3RA",
+     "SA5S5PEO",
+     "XA62WKGY",
+     "QTGNTGLK",
+     "ZKMWIHPY",
+     "5BMNKJ7R",
+     "L6WUABVU-1",
+     "L6WUABVU-2"
+    ]
+   }
+  },
+  {
+   "week": "2026-01-12",
+   "n_orders": 67,
+   "n_jobs": 67,
+   "tonnes": 1390.3,
+   "setup_eur": 17250,
+   "cmax_h": 119.72,
+   "phi_eur": 23235.8,
+   "status": "feasible",
+   "n_flagged": 12,
+   "feasible_adjustment_share": 0.4166666666666667,
+   "by_type": {
+    "Consolidate": 4,
+    "Move to": 1,
+    "Run right after": 2
+   },
+   "consolidation_possible": 5,
+   "flagged": [
+    {
+     "id": "Z3HKTDFQ",
+     "item": "QCQNSQ",
+     "tonnes": 4.8,
+     "risk": 0.383,
+     "line": "L2",
+     "start_h": 18.7,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.383,
+       "risk_after": 0.383
+      },
+      {
+       "type": "Run right after CGJBHBR2 on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.383,
+       "risk_after": 0.383
+      },
+      {
+       "type": "Run right after OR4RKUM4 on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.383,
+       "risk_after": 0.383
+      }
+     ]
+    },
+    {
+     "id": "BMSIZ2R4",
+     "item": "2HWXOE",
+     "tonnes": 14.8,
+     "risk": 0.219,
+     "line": "L2",
+     "start_h": 9.7,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Consolidate with GHBNF5FM",
+       "feasible": true,
+       "why": null,
+       "dphi": 600.0,
+       "risk_before": 0.219,
+       "risk_after": 0.186
+      },
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      },
+      {
+       "type": "Run right after GHBNF5FM on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      },
+      {
+       "type": "Run right after FT3EPUCV on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      }
+     ]
+    },
+    {
+     "id": "6WS4HWPR",
+     "item": "NHLU23",
+     "tonnes": 10.1,
+     "risk": 0.436,
+     "line": "L1",
+     "start_h": 69.5,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.436,
+       "risk_after": 0.436
+      },
+      {
+       "type": "Run right after RMZZAK2J on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.436,
+       "risk_after": 0.436
+      }
+     ]
+    },
+    {
+     "id": "TO6N5WPA",
+     "item": "CMIBXO",
+     "tonnes": 5.4,
+     "risk": 0.303,
+     "line": "L1",
+     "start_h": 15.7,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Consolidate with FHAFE4BZ",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.303,
+       "risk_after": 0.128
+      },
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.303,
+       "risk_after": 0.303
+      },
+      {
+       "type": "Run right after FHAFE4BZ on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.303,
+       "risk_after": 0.303
+      },
+      {
+       "type": "Run right after LHY4CNCO on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.303,
+       "risk_after": 0.303
+      }
+     ]
+    },
+    {
+     "id": "NID42ZNC",
+     "item": "FD2FSB",
+     "tonnes": 15.6,
+     "risk": 0.226,
+     "line": "L2",
+     "start_h": 59.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Consolidate with JMTHFQZB",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.226,
+       "risk_after": 0.199
+      },
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.226,
+       "risk_after": 0.226
+      },
+      {
+       "type": "Run right after JMTHFQZB on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 1900.9,
+       "risk_before": 0.226,
+       "risk_after": 0.226
+      }
+     ]
+    },
+    {
+     "id": "PAV745CV",
+     "item": "U7HXUK",
+     "tonnes": 2.0,
+     "risk": 0.418,
+     "line": "L1",
+     "start_h": 0.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.418,
+       "risk_after": 0.418
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.418,
+       "risk_after": 0.418
+      }
+     ]
+    },
+    {
+     "id": "VPD76Y6B",
+     "item": "AMEPTS",
+     "tonnes": 8.9,
+     "risk": 0.334,
+     "line": "L2",
+     "start_h": 51.1,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Consolidate with UCMIP4ZT",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.334,
+       "risk_after": 0.07
+      },
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.334,
+       "risk_after": 0.334
+      },
+      {
+       "type": "Run right after 3HE4H63Z on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 700.0,
+       "risk_before": 0.334,
+       "risk_after": 0.334
+      }
+     ]
+    },
+    {
+     "id": "SOZVEOVH",
+     "item": "CROZKP",
+     "tonnes": 10.0,
+     "risk": 0.312,
+     "line": "L1",
+     "start_h": 118.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.312,
+       "risk_after": 0.312
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.312,
+       "risk_after": 0.312
+      }
+     ]
+    },
+    {
+     "id": "4MUCPJPF",
+     "item": "TETNNO",
+     "tonnes": 10.1,
+     "risk": 0.219,
+     "line": "L2",
+     "start_h": 111.7,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      },
+      {
+       "type": "Run right after E3OFA37U on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      }
+     ]
+    },
+    {
+     "id": "GHBNF5FM",
+     "item": "2HWXOE",
+     "tonnes": 10.0,
+     "risk": 0.218,
+     "line": "L1",
+     "start_h": 64.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Consolidate with BMSIZ2R4",
+       "feasible": true,
+       "why": null,
+       "dphi": 600.0,
+       "risk_before": 0.218,
+       "risk_after": 0.186
+      },
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.218,
+       "risk_after": 0.218
+      },
+      {
+       "type": "Run right after BMSIZ2R4 on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.218,
+       "risk_after": 0.218
+      },
+      {
+       "type": "Run right after 6J7CBJYO on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.218,
+       "risk_after": 0.218
+      }
+     ]
+    },
+    {
+     "id": "RMZZAK2J",
+     "item": "ACM4TL",
+     "tonnes": 20.0,
+     "risk": 0.445,
+     "line": "L1",
+     "start_h": 71.7,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.445,
+       "risk_after": 0.445
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "already runs right after a compatible order",
+       "dphi": null,
+       "risk_before": 0.445,
+       "risk_after": 0.445
+      }
+     ]
+    },
+    {
+     "id": "W5ODS7Z7",
+     "item": "SECDNV",
+     "tonnes": 5.4,
+     "risk": 0.283,
+     "line": "L1",
+     "start_h": 50.8,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 577.5,
+       "risk_before": 0.283,
+       "risk_after": 0.283
+      },
+      {
+       "type": "Run right after 6J7CBJYO on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.283,
+       "risk_after": 0.283
+      },
+      {
+       "type": "Run right after GHBNF5FM on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.283,
+       "risk_after": 0.283
+      }
+     ]
+    }
+   ],
+   "secs": 167
+  },
+  {
+   "week": "2026-02-09",
+   "n_orders": 20,
+   "n_jobs": 23,
+   "tonnes": 483.1,
+   "setup_eur": 5550,
+   "cmax_h": 51.0,
+   "phi_eur": 8100.0,
+   "status": "optimal",
+   "n_flagged": 9,
+   "feasible_adjustment_share": 0.6666666666666666,
+   "by_type": {
+    "Consolidate": 0,
+    "Move to": 1,
+    "Run right after": 5
+   },
+   "consolidation_possible": 0,
+   "flagged": [
+    {
+     "id": "XSOXUD5M",
+     "item": "TETNNO",
+     "tonnes": 9.7,
+     "risk": 0.27,
+     "line": "L2",
+     "start_h": 0.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.27,
+       "risk_after": 0.27
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.27,
+       "risk_after": 0.27
+      }
+     ]
+    },
+    {
+     "id": "7YCP2E2M",
+     "item": "TT3BKL",
+     "tonnes": 5.7,
+     "risk": 0.343,
+     "line": "L2",
+     "start_h": 35.2,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.343,
+       "risk_after": 0.343
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.343,
+       "risk_after": 0.343
+      }
+     ]
+    },
+    {
+     "id": "SACGYGZR",
+     "item": "75L4L4",
+     "tonnes": 15.2,
+     "risk": 0.246,
+     "line": "L1",
+     "start_h": 7.1,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.246,
+       "risk_after": 0.246
+      },
+      {
+       "type": "Run right after L2U44X7I on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.246,
+       "risk_after": 0.246
+      }
+     ]
+    },
+    {
+     "id": "T572QU4W",
+     "item": "WGWON7",
+     "tonnes": 15.1,
+     "risk": 0.215,
+     "line": "L2",
+     "start_h": 28.9,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.215,
+       "risk_after": 0.215
+      },
+      {
+       "type": "Run right after X27TAHKS on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.215,
+       "risk_after": 0.215
+      }
+     ]
+    },
+    {
+     "id": "5QRJF7WL-1",
+     "item": "62PSA3",
+     "tonnes": 29.7,
+     "risk": 0.345,
+     "line": "L1",
+     "start_h": 34.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.345,
+       "risk_after": 0.345
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "already runs right after a compatible order",
+       "dphi": null,
+       "risk_before": 0.345,
+       "risk_after": 0.345
+      }
+     ]
+    },
+    {
+     "id": "5QRJF7WL-2",
+     "item": "62PSA3",
+     "tonnes": 29.7,
+     "risk": 0.345,
+     "line": "L1",
+     "start_h": 29.1,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.345,
+       "risk_after": 0.345
+      },
+      {
+       "type": "Run right after 5QRJF7WL on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.345,
+       "risk_after": 0.345
+      }
+     ]
+    },
+    {
+     "id": "X4SDXZEZ-1",
+     "item": "ACM4TL",
+     "tonnes": 17.1,
+     "risk": 0.439,
+     "line": "L1",
+     "start_h": 45.3,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.439,
+       "risk_after": 0.439
+      },
+      {
+       "type": "Run right after X4SDXZEZ on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.439,
+       "risk_after": 0.439
+      }
+     ]
+    },
+    {
+     "id": "X4SDXZEZ-2",
+     "item": "ACM4TL",
+     "tonnes": 17.1,
+     "risk": 0.439,
+     "line": "L1",
+     "start_h": 48.1,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.439,
+       "risk_after": 0.439
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "already runs right after a compatible order",
+       "dphi": null,
+       "risk_before": 0.439,
+       "risk_after": 0.439
+      }
+     ]
+    },
+    {
+     "id": "6XEVEWMO",
+     "item": "PC25SI",
+     "tonnes": 9.6,
+     "risk": 0.224,
+     "line": "L2",
+     "start_h": 24.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.224,
+       "risk_after": 0.224
+      },
+      {
+       "type": "Run right after UZW5YRQO on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.224,
+       "risk_after": 0.224
+      }
+     ]
+    }
+   ],
+   "secs": 31
+  },
+  {
+   "week": "2026-03-09",
+   "n_orders": 46,
+   "n_jobs": 46,
+   "tonnes": 1077.0,
+   "setup_eur": 10350,
+   "cmax_h": 100.0,
+   "phi_eur": 15350.0,
+   "status": "feasible",
+   "n_flagged": 8,
+   "feasible_adjustment_share": 0.625,
+   "by_type": {
+    "Consolidate": 0,
+    "Move to": 1,
+    "Run right after": 5
+   },
+   "consolidation_possible": 0,
+   "flagged": [
+    {
+     "id": "QBXKYSFO",
+     "item": "VAXHSS",
+     "tonnes": 9.7,
+     "risk": 0.215,
+     "line": "L1",
+     "start_h": 61.6,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.215,
+       "risk_after": 0.215
+      },
+      {
+       "type": "Run right after YZYGQ2DO on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 2519.2,
+       "risk_before": 0.215,
+       "risk_after": 0.215
+      }
+     ]
+    },
+    {
+     "id": "7HMVP3M6",
+     "item": "WGWON7",
+     "tonnes": 16.0,
+     "risk": 0.205,
+     "line": "L2",
+     "start_h": 75.6,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.205,
+       "risk_after": 0.205
+      },
+      {
+       "type": "Run right after ZKTQ7HH5 on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.205,
+       "risk_after": 0.205
+      }
+     ]
+    },
+    {
+     "id": "C2HISLZP",
+     "item": "ZZBDIG",
+     "tonnes": 5.5,
+     "risk": 0.326,
+     "line": "L1",
+     "start_h": 81.8,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 1349.2,
+       "risk_before": 0.326,
+       "risk_after": 0.326
+      },
+      {
+       "type": "Run right after EXUNNAAM on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.326,
+       "risk_after": 0.326
+      },
+      {
+       "type": "Run right after 5OR45C4S on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.326,
+       "risk_after": 0.326
+      }
+     ]
+    },
+    {
+     "id": "EN7PMJJO",
+     "item": "5L33MG",
+     "tonnes": 6.9,
+     "risk": 0.302,
+     "line": "L1",
+     "start_h": 51.1,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.302,
+       "risk_after": 0.302
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.302,
+       "risk_after": 0.302
+      }
+     ]
+    },
+    {
+     "id": "CTZBUWG3",
+     "item": "R4OA26",
+     "tonnes": 8.7,
+     "risk": 0.351,
+     "line": "L1",
+     "start_h": 71.8,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.351,
+       "risk_after": 0.351
+      },
+      {
+       "type": "Run right after 24TQRS7X on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 150.0,
+       "risk_before": 0.351,
+       "risk_after": 0.351
+      }
+     ]
+    },
+    {
+     "id": "KUCHEA47",
+     "item": "ZSB6CI",
+     "tonnes": 10.1,
+     "risk": 0.199,
+     "line": "L1",
+     "start_h": 69.7,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.199,
+       "risk_after": 0.199
+      },
+      {
+       "type": "Run right after CTZBUWG3 on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 1050.0,
+       "risk_before": 0.199,
+       "risk_after": 0.199
+      }
+     ]
+    },
+    {
+     "id": "5OR45C4S",
+     "item": "GAI5IR",
+     "tonnes": 9.4,
+     "risk": 0.265,
+     "line": "L1",
+     "start_h": 83.2,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.265,
+       "risk_after": 0.265
+      },
+      {
+       "type": "Run right after KWYYLHWJ on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.265,
+       "risk_after": 0.265
+      }
+     ]
+    },
+    {
+     "id": "TKQ5E2HN",
+     "item": "C3F2JD",
+     "tonnes": 9.7,
+     "risk": 0.241,
+     "line": "L2",
+     "start_h": 99.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.241,
+       "risk_after": 0.241
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.241,
+       "risk_after": 0.241
+      }
+     ]
+    }
+   ],
+   "secs": 113
+  },
+  {
+   "week": "2026-04-06",
+   "n_orders": 41,
+   "n_jobs": 44,
+   "tonnes": 1080.7,
+   "setup_eur": 9750,
+   "cmax_h": 95.38,
+   "phi_eur": 14519.2,
+   "status": "feasible",
+   "n_flagged": 8,
+   "feasible_adjustment_share": 0.75,
+   "by_type": {
+    "Consolidate": 0,
+    "Move to": 5,
+    "Run right after": 3
+   },
+   "consolidation_possible": 0,
+   "flagged": [
+    {
+     "id": "MRRMYUWF",
+     "item": "2262SR",
+     "tonnes": 4.8,
+     "risk": 0.405,
+     "line": "L1",
+     "start_h": 0.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.405,
+       "risk_after": 0.405
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.405,
+       "risk_after": 0.405
+      }
+     ]
+    },
+    {
+     "id": "ETW4UAYJ",
+     "item": "VJR3OL",
+     "tonnes": 11.0,
+     "risk": 0.272,
+     "line": "L2",
+     "start_h": 73.3,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.272,
+       "risk_after": 0.272
+      },
+      {
+       "type": "Run right after OKNCRISB on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 175.0,
+       "risk_before": 0.272,
+       "risk_after": 0.272
+      }
+     ]
+    },
+    {
+     "id": "Z2MEOBKJ",
+     "item": "E7RTSE",
+     "tonnes": 9.8,
+     "risk": 0.245,
+     "line": "L2",
+     "start_h": 14.1,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 249.1,
+       "risk_before": 0.245,
+       "risk_after": 0.245
+      },
+      {
+       "type": "Run right after 3CMMHN7F on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 450.0,
+       "risk_before": 0.245,
+       "risk_after": 0.245
+      }
+     ]
+    },
+    {
+     "id": "OKNTERKX",
+     "item": "GAI5IR",
+     "tonnes": 4.9,
+     "risk": 0.407,
+     "line": "L2",
+     "start_h": 58.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 4325.0,
+       "risk_before": 0.407,
+       "risk_after": 0.407
+      },
+      {
+       "type": "Run right after UXZMSHDQ on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.407,
+       "risk_after": 0.407
+      },
+      {
+       "type": "Run right after UGJVRTUS on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.407,
+       "risk_after": 0.407
+      }
+     ]
+    },
+    {
+     "id": "UGJVRTUS",
+     "item": "E557G3",
+     "tonnes": 5.0,
+     "risk": 0.372,
+     "line": "L2",
+     "start_h": 59.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 3250.8,
+       "risk_before": 0.372,
+       "risk_after": 0.372
+      },
+      {
+       "type": "Run right after UXZMSHDQ on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.372,
+       "risk_after": 0.372
+      }
+     ]
+    },
+    {
+     "id": "VOQJ6V4J",
+     "item": "DIOSM5",
+     "tonnes": 9.8,
+     "risk": 0.223,
+     "line": "L2",
+     "start_h": 12.5,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.223,
+       "risk_after": 0.223
+      },
+      {
+       "type": "Run right after 3CMMHN7F on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 600.0,
+       "risk_before": 0.223,
+       "risk_after": 0.223
+      }
+     ]
+    },
+    {
+     "id": "V4BTTZG5",
+     "item": "AQ7BPO",
+     "tonnes": 10.0,
+     "risk": 0.39,
+     "line": "L1",
+     "start_h": 24.0,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.39,
+       "risk_after": 0.39
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.39,
+       "risk_after": 0.39
+      }
+     ]
+    },
+    {
+     "id": "LPPQUGHR",
+     "item": "MUYAVY",
+     "tonnes": 9.2,
+     "risk": 0.23,
+     "line": "L1",
+     "start_h": 77.6,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 2710.8,
+       "risk_before": 0.23,
+       "risk_after": 0.23
+      },
+      {
+       "type": "Run right after YSVJ5HZQ on L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.23,
+       "risk_after": 0.23
+      }
+     ]
+    }
+   ],
+   "secs": 109
+  },
+  {
+   "week": "2026-05-04",
+   "n_orders": 64,
+   "infeasible": true,
+   "greedy_ok": false,
+   "reason": "no plan found in time"
+  },
+  {
+   "week": "2026-06-01",
+   "n_orders": 49,
+   "n_jobs": 52,
+   "tonnes": 1164.8,
+   "setup_eur": 10650,
+   "cmax_h": 111.2,
+   "phi_eur": 16210.0,
+   "status": "feasible",
+   "n_flagged": 11,
+   "feasible_adjustment_share": 0.6363636363636364,
+   "by_type": {
+    "Consolidate": 0,
+    "Move to": 2,
+    "Run right after": 7
+   },
+   "consolidation_possible": 2,
+   "flagged": [
+    {
+     "id": "G3ROYQBX",
+     "item": "U7HXUK",
+     "tonnes": 3.2,
+     "risk": 0.441,
+     "line": "L1",
+     "start_h": 54.5,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.441,
+       "risk_after": 0.441
+      },
+      {
+       "type": "Run right after a compatible order",
+       "feasible": false,
+       "why": "no compatible order this week",
+       "dphi": null,
+       "risk_before": 0.441,
+       "risk_after": 0.441
+      }
+     ]
+    },
+    {
+     "id": "FX5NLJX3",
+     "item": "OBDOJP",
+     "tonnes": 9.8,
+     "risk": 0.202,
+     "line": "L2",
+     "start_h": 76.0,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L1",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.202,
+       "risk_after": 0.202
+      },
+      {
+       "type": "Run right after ZWREZPX2 on L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 3723.3,
+       "risk_before": 0.202,
+       "risk_after": 0.202
+      }
+     ]
+    },
+    {
+     "id": "G3YBVVX4",
+     "item": "TT3BKL",
+     "tonnes": 4.8,
+     "risk": 0.388,
+     "line": "L1",
+     "start_h": 89.8,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.388,
+       "risk_after": 0.388
+      },
+      {
+       "type": "Run right after U6GRA5Z6 on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 780.0,
+       "risk_before": 0.388,
+       "risk_after": 0.388
+      }
+     ]
+    },
+    {
+     "id": "H7TJ6ZWF",
+     "item": "ZCWAKJ",
+     "tonnes": 10.0,
+     "risk": 0.286,
+     "line": "L1",
+     "start_h": 67.6,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.286,
+       "risk_after": 0.286
+      },
+      {
+       "type": "Run right after D4AS2UHJ on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.286,
+       "risk_after": 0.286
+      },
+      {
+       "type": "Run right after NLF6EZBB on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.286,
+       "risk_after": 0.286
+      }
+     ]
+    },
+    {
+     "id": "NTK5RRXN",
+     "item": "ACM4TL",
+     "tonnes": 14.9,
+     "risk": 0.439,
+     "line": "L1",
+     "start_h": 47.6,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Consolidate with CSH4YYHN",
+       "feasible": false,
+       "why": "combined order exceeds batch limit",
+       "dphi": null,
+       "risk_before": 0.439,
+       "risk_after": 0.419
+      },
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.439,
+       "risk_after": 0.439
+      },
+      {
+       "type": "Run right after 57DDIUYE on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.439,
+       "risk_after": 0.439
+      }
+     ]
+    },
+    {
+     "id": "RP4ILQEH",
+     "item": "T57R6N",
+     "tonnes": 6.0,
+     "risk": 0.372,
+     "line": "L1",
+     "start_h": 79.8,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 1455.0,
+       "risk_before": 0.372,
+       "risk_after": 0.372
+      },
+      {
+       "type": "Run right after KHGGJIGH on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 225.0,
+       "risk_before": 0.372,
+       "risk_after": 0.372
+      }
+     ]
+    },
+    {
+     "id": "RNLHSOIR",
+     "item": "R4OA26",
+     "tonnes": 13.1,
+     "risk": 0.219,
+     "line": "L1",
+     "start_h": 32.2,
+     "any_feasible": false,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      },
+      {
+       "type": "Run right after NOOMCQSX on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      },
+      {
+       "type": "Run right after XUJADAVH on L1",
+       "feasible": false,
+       "why": "no valid plan found in the time limit",
+       "dphi": null,
+       "risk_before": 0.219,
+       "risk_after": 0.219
+      }
+     ]
+    },
+    {
+     "id": "57DDIUYE",
+     "item": "MQOPBV",
+     "tonnes": 14.9,
+     "risk": 0.413,
+     "line": "L1",
+     "start_h": 50.5,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.413,
+       "risk_after": 0.413
+      },
+      {
+       "type": "Run right after CSH4YYHN on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 4566.7,
+       "risk_before": 0.413,
+       "risk_after": 0.413
+      }
+     ]
+    },
+    {
+     "id": "U6GRA5Z6",
+     "item": "E7RTSE",
+     "tonnes": 9.8,
+     "risk": 0.207,
+     "line": "L1",
+     "start_h": 91.1,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": true,
+       "why": null,
+       "dphi": 424.2,
+       "risk_before": 0.207,
+       "risk_after": 0.207
+      },
+      {
+       "type": "Run right after NPA3THWF on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 1350.0,
+       "risk_before": 0.207,
+       "risk_after": 0.207
+      }
+     ]
+    },
+    {
+     "id": "CSH4YYHN",
+     "item": "ACM4TL",
+     "tonnes": 29.8,
+     "risk": 0.421,
+     "line": "L1",
+     "start_h": 42.6,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Consolidate with NTK5RRXN",
+       "feasible": false,
+       "why": "combined order exceeds batch limit",
+       "dphi": null,
+       "risk_before": 0.421,
+       "risk_after": 0.419
+      },
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.421,
+       "risk_after": 0.421
+      },
+      {
+       "type": "Run right after NTK5RRXN on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 1010.8,
+       "risk_before": 0.421,
+       "risk_after": 0.421
+      }
+     ]
+    },
+    {
+     "id": "7HPRADQY",
+     "item": "75L4L4",
+     "tonnes": 10.2,
+     "risk": 0.276,
+     "line": "L1",
+     "start_h": 65.4,
+     "any_feasible": true,
+     "options": [
+      {
+       "type": "Move to L2",
+       "feasible": false,
+       "why": "not eligible on this line",
+       "dphi": null,
+       "risk_before": 0.276,
+       "risk_after": 0.276
+      },
+      {
+       "type": "Run right after H7TJ6ZWF on L1",
+       "feasible": true,
+       "why": null,
+       "dphi": 0.0,
+       "risk_before": 0.276,
+       "risk_after": 0.276
+      }
+     ]
+    }
+   ],
+   "secs": 131
+  }
+ ]
+}
